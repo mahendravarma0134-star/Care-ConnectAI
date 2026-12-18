@@ -1,0 +1,280 @@
+/* Dashboard-specific 3D Glassmorphism & Neon Styles (Scoped strictly to DashboardPage) */
+
+.dash3d-stage {
+  position: relative;
+  overflow: hidden;
+  background-color: #071934;
+}
+
+.dash3d-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+  filter: saturate(1.08) contrast(1.03);
+  pointer-events: none;
+}
+
+.dash3d-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(6, 182, 212, 0.24) 0%, rgba(11, 41, 86, 0.58) 54%, rgba(5, 19, 42, 0.72) 100%),
+    linear-gradient(180deg, rgba(8, 28, 60, 0.34) 0%, rgba(8, 30, 66, 0.22) 55%, rgba(6, 22, 52, 0.56) 100%);
+  pointer-events: none;
+}
+
+.dash3d-ambient-left {
+  position: absolute;
+  left: -8%;
+  top: 18%;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.35) 0%, rgba(14, 165, 233, 0) 72%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.dash3d-ambient-right {
+  position: absolute;
+  right: -8%;
+  top: 14%;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.38) 0%, rgba(34, 211, 238, 0) 72%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.dash3d-hud-wrap {
+  position: relative;
+  z-index: 10;
+}
+
+.dash3d-hud {
+  position: relative;
+  border-radius: 1.85rem;
+  border: 1.5px solid rgba(138, 230, 255, 0.78);
+  background: linear-gradient(
+    152deg,
+    rgba(16, 56, 108, 0.56) 0%,
+    rgba(11, 41, 82, 0.44) 48%,
+    rgba(16, 62, 118, 0.54) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  backdrop-filter: blur(22px) saturate(1.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(103, 232, 249, 0.45),
+    0 0 26px rgba(56, 189, 248, 0.42),
+    0 0 64px rgba(14, 165, 233, 0.24),
+    0 28px 65px -16px rgba(4, 18, 44, 0.72);
+}
+
+.dash3d-hud::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    125deg,
+    rgba(224, 248, 255, 0.92),
+    rgba(34, 211, 238, 0.75) 26%,
+    rgba(59, 130, 246, 0.45) 58%,
+    rgba(165, 243, 252, 0.9)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.dash3d-floor-reflection {
+  height: 1.75rem;
+  margin: -0.35rem auto 0;
+  width: 90%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(56, 189, 248, 0.58) 0%,
+    rgba(34, 211, 238, 0.22) 55%,
+    rgba(6, 182, 212, 0) 80%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.dash3d-status-bar {
+  border-radius: 1.15rem;
+  border: 1px solid rgba(138, 230, 255, 0.45);
+  background: linear-gradient(135deg, rgba(10, 36, 74, 0.58), rgba(14, 52, 102, 0.42));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.dash3d-pill-ok {
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  background: rgba(16, 185, 129, 0.24);
+  color: #ecfdf5;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
+}
+
+.dash3d-pill-warn {
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  background: rgba(245, 158, 11, 0.24);
+  color: #fef3c7;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.18);
+}
+
+.dash3d-emergency-guide {
+  border: 1px solid rgba(253, 164, 175, 0.85);
+  background: linear-gradient(135deg, rgba(255, 228, 232, 0.92), rgba(254, 205, 211, 0.88));
+  color: #9f1239;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 22px -6px rgba(225, 29, 72, 0.45);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.dash3d-emergency-guide:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 26px -6px rgba(225, 29, 72, 0.6);
+}
+
+.dash3d-call-btn {
+  border: 1px solid rgba(254, 202, 202, 0.55);
+  background: linear-gradient(145deg, #e11d48 0%, #b91c1c 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 22px rgba(239, 68, 68, 0.55),
+    0 10px 24px -6px rgba(153, 27, 27, 0.72);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.dash3d-call-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 28px rgba(248, 113, 113, 0.75),
+    0 14px 28px -6px rgba(153, 27, 27, 0.85);
+}
+
+.dash3d-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 1.35rem;
+  border: 1px solid rgba(153, 232, 255, 0.5);
+  background: linear-gradient(
+    155deg,
+    rgba(28, 92, 168, 0.44) 0%,
+    rgba(16, 58, 114, 0.34) 55%,
+    rgba(22, 82, 152, 0.44) 100%
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(1.35);
+  backdrop-filter: blur(14px) saturate(1.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(103, 232, 249, 0.26),
+    0 12px 30px -10px rgba(4, 18, 44, 0.55),
+    0 0 16px rgba(56, 189, 248, 0.16);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.dash3d-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  border-color: rgba(165, 243, 252, 0.95);
+  background: linear-gradient(
+    155deg,
+    rgba(34, 114, 200, 0.58) 0%,
+    rgba(20, 74, 142, 0.48) 55%,
+    rgba(26, 98, 178, 0.58) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(125, 211, 252, 0.55),
+    0 0 28px rgba(34, 211, 238, 0.48),
+    0 20px 38px -12px rgba(4, 18, 44, 0.72);
+}
+
+.dash3d-icon-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 1.15rem;
+  background: radial-gradient(circle at 45% 40%, rgba(125, 211, 252, 0.28), rgba(12, 46, 94, 0.12) 72%, transparent);
+}
+
+.dash3d-icon-img {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 16px rgba(3, 15, 38, 0.55))
+    drop-shadow(0 0 12px rgba(56, 189, 248, 0.28));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+.dash3d-card:hover .dash3d-icon-img {
+  transform: translateY(-3px) scale(1.07);
+  filter: drop-shadow(0 14px 20px rgba(3, 15, 38, 0.65))
+    drop-shadow(0 0 18px rgba(34, 211, 238, 0.52));
+}
+
+.dash3d-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(186, 230, 253, 0.85);
+  background: linear-gradient(145deg, rgba(14, 165, 233, 0.45), rgba(37, 99, 235, 0.5));
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 14px rgba(56, 189, 248, 0.38);
+  transition: transform 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+}
+
+.dash3d-card:hover .dash3d-arrow-btn {
+  transform: translateX(3px);
+  background: linear-gradient(145deg, rgba(34, 211, 238, 0.85), rgba(14, 165, 233, 0.92));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 0 20px rgba(34, 211, 238, 0.68);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash3d-card,
+  .dash3d-icon-img,
+  .dash3d-arrow-btn,
+  .dash3d-emergency-guide,
+  .dash3d-call-btn {
+    transition: none;
+  }
+  .dash3d-card:hover,
+  .dash3d-card:hover .dash3d-icon-img,
+  .dash3d-card:hover .dash3d-arrow-btn {
+    transform: none;
+  }
+}
